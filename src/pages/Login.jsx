@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { login } from '../app/features/authSlice'
 import api from '../configs/api'
+import toast from 'react-hot-toast'
 
 const Login = () => {
     const dispatch = useDispatch()
@@ -50,7 +51,9 @@ const Login = () => {
             localStorage.setItem('token', data.token)
             dispatch(login({ token: data.token, user: data.user }))
             navigate('/app', { replace: true })
+            toast.success(data.message)
         } catch (submitError) {
+            toast(error?.response?.data?.message || error.message)
             setError(submitError.response?.data?.message || 'Unable to continue right now. Please try again.')
         } finally {
             setIsSubmitting(false)
