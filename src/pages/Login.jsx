@@ -53,7 +53,7 @@ const Login = () => {
             navigate('/app', { replace: true })
             toast.success(data.message)
         } catch (submitError) {
-            toast(error?.response?.data?.message || error.message)
+            toast.error(submitError.response?.data?.message || 'Unable to continue right now. Please try again.')
             setError(submitError.response?.data?.message || 'Unable to continue right now. Please try again.')
         } finally {
             setIsSubmitting(false)

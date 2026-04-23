@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { Route, Routes } from 'react-router-dom'
-import { login, setLoading } from './app/features/authSlice'
+import { login, logout, setLoading } from './app/features/authSlice'
 import api from './configs/api'
 import Dashboard from './pages/Dashboard'
 import Home from './pages/Home'
@@ -30,16 +30,15 @@ const App = () => {
       if (data.user) {
         dispatch(login({ token, user: data.user }))
       } else {
-        // localStorage.removeItem('token')
+        localStorage.removeItem('token')
         dispatch(setLoading(false))
       }
     } catch (error) {
-      // localStorage.removeItem('token')
+      localStorage.removeItem('token')
+      dispatch(logout())
       dispatch(setLoading(false))
       console.log(error.message)
-    } 
-    // finally {
-    // }
+    }
   }
   useEffect(() => {
 
